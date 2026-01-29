@@ -1,0 +1,26 @@
+FROM alpine:edge@sha256:ea71a031ed91cd46b00d438876550bc765da43b4ae40f331a12daf62f0937758
+
+# Install Python
+RUN apk add --no-cache python3 py3-pip
+
+# Create non-root user
+RUN addgroup -g 1000 python && \
+    adduser -D -u 1000 -G python python
+
+# Set up app directory
+RUN mkdir -p /app && chown python:python /app
+WORKDIR /app
+
+# Create venv and install dependencies
+RUN python3 -m venv venv
+ENV PATH="/app/venv/bin:$PATH"
+
+COPY --chown=python:python requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copy application code
+COPY --chown=python:python . .
+
+USER 1000
+EXPOSE 8081
+CMD ["python3", "server.py"]
