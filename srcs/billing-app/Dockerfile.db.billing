@@ -1,0 +1,29 @@
+FROM debian:trixie-backports@sha256:c4b9d852ddd2f2d751b3628ff2e5a4c03e4606cb422ba352f5a0d72b9c246a32
+
+RUN apt-get update && \
+    apt-get install -y locales curl ca-certificates gnupg && \
+    curl -fsSL https://www.postgresql.org/media/keys/ACCC4CF8.asc | gpg --dearmor -o /usr/share/keyrings/postgresql-keyring.gpg && \
+    echo "deb [signed-by=/usr/share/keyrings/postgresql-keyring.gpg] http://apt.postgresql.org/pub/repos/apt $(cat /etc/os-release | grep VERSION_CODENAME | cut -d= -f2)-pgdg main" > /etc/apt/sources.list.d/pgdg.list && \
+    apt-get update && \
+    apt-get install -y postgresql-18 && \
+    localedef -i en_US -c -f UTF-8 -A /usr/share/locale/locale.alias en_US.UTF-8 && \
+    apt-get purge -y --auto-remove curl gnupg && \
+    rm -rf /var/lib/apt/lists/*
+
+
+ENV LANG=en_US.utf8
+ENV PG_MAJOR=18
+ENV PG_VERSION=18
+ENV PGDATA=/var/lib/postgresql/data
+ENV PATH=/usr/lib/postgresql/18/bin:$PATH
+ENV PGDATABASENAME=table
+ENV PGUSERNAME=user
+ENV PGPASSWD=notpassword
+
+VOLUME /var/lib/postgresql/data
+COPY db_init.sh /usr/local/bin
+RUN chmod +x /usr/local/bin/db_init.sh
+
+USER postgres
+EXPOSE 5432
+ENTRYPOINT ["/usr/local/bin/db_init.sh"]
