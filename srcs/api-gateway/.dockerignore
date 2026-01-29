@@ -1,0 +1,10 @@
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.python
+env
+venv
+.env
+.git
+.gitingore
