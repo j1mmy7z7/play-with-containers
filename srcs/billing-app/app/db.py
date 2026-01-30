@@ -12,7 +12,7 @@ db_pass = os.getenv("BILLING_DATABASE_PASSWORD")
 url = URL.create(
     drivername="postgresql",
     username=db_user,
-    host="localhost",
+    host="billing-db",
     database=db_name,
     password=db_pass,
 )
