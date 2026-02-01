@@ -8,6 +8,12 @@ PGPASSWD=$PGPASSWD
 
 
 export PATH=/usr/lib/postgresql/${PG_MAJOR}/bin:$PATH
+# enure remote connection and authentication
+_pg_adjut_config()
+{
+    echo "listen_addresses='*'" >> ${PGDATA}/postgresql.conf
+    echo "host all all 0.0.0.0/0 md5" >> ${PGDATA}/pg_hba.conf
+}
 
 # create the database and the user
 _pg_create_database_and_user()
@@ -47,6 +53,8 @@ _pg_init_and_start()
 {
     # initialize a new cluster
     _pg_initdb
+    # adjust config
+    _pg_adjut_config
    # start the new cluster
     _pg_prestart
     # set username and password
