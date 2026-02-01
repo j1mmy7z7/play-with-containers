@@ -71,8 +71,6 @@ if [ -e ${PGDATA} ]; then
 else
     # initialze and start the new cluster
     _pg_init_and_start
-    # create PGDATA
-    mkdir -p ${PGDATA}
 fi
 
 _pg_stop
