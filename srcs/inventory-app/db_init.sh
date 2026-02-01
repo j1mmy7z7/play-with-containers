@@ -51,7 +51,6 @@ _pg_init_and_start()
     _pg_prestart
     # set username and password
     _pg_create_database_and_user
-    _pg_stop
 }
 
 # check if $PGDATA exists
@@ -76,4 +75,5 @@ else
     mkdir -p ${PGDATA}
 fi
 
+_pg_stop
 _pg_start
