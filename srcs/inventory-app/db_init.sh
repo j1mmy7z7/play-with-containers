@@ -1,13 +1,5 @@
 #!/usr/bin/env bash
 
-
-if [ -f .env ]; then
-  source .env
-else
-  echo "Error: .env file not found!"
-  exit 1
-fi
-
 # this are the environment variables which need to be set
 PGDATA=${PGDATA}/${PG_MAJOR}
 PGDATABASENAME=$PGDATABASENAME
