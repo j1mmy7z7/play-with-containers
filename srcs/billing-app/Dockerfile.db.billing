@@ -14,15 +14,18 @@ RUN apt-get update && \
 ENV LANG=en_US.utf8
 ENV PG_MAJOR=18
 ENV PG_VERSION=18
-ENV PGDATA=/var/lib/postgresql/data
+ENV PGDATA=/var/lib/postgresql/data/18
 ENV PATH=/usr/lib/postgresql/18/bin:$PATH
 ENV PGDATABASENAME=table
 ENV PGUSERNAME=user
 ENV PGPASSWD=notpassword
 
-VOLUME /var/lib/postgresql/data
 COPY db_init.sh /usr/local/bin
-RUN chmod +x /usr/local/bin/db_init.sh
+RUN chmod +x /usr/local/bin/db_init.sh && \
+    mkdir -p "$PGDATA" /var/run/postgresql && \
+    chown -R postgres:postgres "$PGDATA" /var/run/postgresql && \
+    chmod 777 /var/run/postgresql
+
 
 USER postgres
 EXPOSE 5432
