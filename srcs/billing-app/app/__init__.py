@@ -11,10 +11,15 @@ from .models import Base, Orders
 
 env_path = Path(__file__).resolve().parent.parent / ".env"
 load_dotenv(dotenv_path=env_path)
+
 # database factory
 Base.metadata.create_all(engine)
 Session = sessionmaker(bind=engine)
 queue = os.getenv("QUEUE")
+remote_user = os.getenv("RABBIT_USER")
+remote_user_pass = os.getenv("RABBIT_USER_PASS")
+remote_ip = os.getenv("RABBIT_HOST")
+remote_port = os.getenv("RABBIT_PORT")
 
 
 # rabbit mq consumer here.
@@ -31,7 +36,10 @@ def billing_storage(ch, method, properties, body):
 
 
 def get_message_from_queue():
-    connection = pika.BlockingConnection(pika.ConnectionParameters(host="localhost"))
+    Credentials = pika.PlainCredentials(remote_user, remote_user_pass)
+    connection = pika.BlockingConnection(
+        pika.ConnectionParameters(remote_ip, int(remote_port), "/", Credentials)
+    )
     channel = connection.channel()
     channel.queue_declare(queue=queue)
     channel.basic_consume(

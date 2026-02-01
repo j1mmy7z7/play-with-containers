@@ -8,11 +8,12 @@ load_dotenv()
 db_user = os.getenv("BILLING_DATABASE_USER")
 db_name = os.getenv("BILLING_DATABASE")
 db_pass = os.getenv("BILLING_DATABASE_PASSWORD")
+db_host = os.getenv("BILLING_DATABASE_HOST")
 
 url = URL.create(
     drivername="postgresql",
     username=db_user,
-    host="billing-db",
+    host=db_host,
     database=db_name,
     password=db_pass,
 )
