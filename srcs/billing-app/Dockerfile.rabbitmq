@@ -1,15 +1,15 @@
 FROM debian:trixie-backports@sha256:c4b9d852ddd2f2d751b3628ff2e5a4c03e4606cb422ba352f5a0d72b9c246a32
 
-ENV RABBITMQ_DEFAULT_USER=guest
-ENV RABBITMQ_DEFAULT_PASS=guest
+ENV RABBITMQ_USER=guest
+ENV RABBITMQ_PASS=guest
 
-COPY rabbit_setup.sh /usr/local/bin/rabbit_setup.sh
+COPY rabbit_setup.sh rabbit_startup.sh /usr/local/bin/
 
-RUN chmod +x /usr/local/bin/rabbit_setup.sh && \
+RUN chmod +x /usr/local/bin/rabbit_*.sh && \
     /usr/local/bin/rabbit_setup.sh && \
     rm /usr/local/bin/rabbit_setup.sh
 
 
 EXPOSE 5672
 USER rabbitmq
-CMD ["rabbitmq-server"]
+CMD ["/usr/local/bin/rabbit_startup.sh"]
