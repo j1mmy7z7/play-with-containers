@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 # this are the environment variables which need to be set
-PGDATA=${PGDATA}/${PG_MAJOR}
+PGDATA=$PGDATA
 PGDATABASENAME=$PGDATABASENAME
 PGUSERNAME=$PGUSERNAME
 PGPASSWD=$PGPASSWD
