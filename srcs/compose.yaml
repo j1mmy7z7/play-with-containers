@@ -1,0 +1,81 @@
+# all the services
+services:
+  api-gateway:
+    build:
+      context: ./api-gateway
+      dockerfile: Dockerfile.gateway
+    image: api-gateway-img
+    env_file: api-gateway/.env
+    restart: unless-stopped
+    networks:
+      - crud-net
+    ports:
+      - 3000:8081
+    volumes:
+      - api-gateway-volume:/var/logs/api-gateway
+
+  billing-app:
+    build:
+      context: ./billing-app
+      dockerfile: Dockerfile.billing
+    image: billing-app-img
+    restart: unless-stopped
+    env_file: billing-app/.env
+    networks:
+      - crud-net
+    depends_on:
+      - billing-db
+
+  billing-db:
+    build:
+      context: ./billing-app
+      dockerfile: Dockerfile.db.billing
+    image: billing-db-img
+    env_file: billing-app/.env
+    restart: unless-stopped
+    networks:
+      - crud-net
+    volumes:
+      - billing-database-volume:/var/lib/postgresql/data/18
+
+  rabbitmq-app:
+    build:
+      context: ./billing-app
+      dockerfile: Dockerfile.rabbitmq
+    image: rabbitmq-img
+    env_file: billing-app/.env
+    restart: unless-stopped
+    networks:
+      - crud-net
+
+  inventory-app:
+    build:
+      context: ./inventory-app
+      dockerfile: Dockerfile.inventory
+    image: inventory-app-img
+    env_file: inventory-app/.env
+    restart: unless-stopped
+    networks:
+      - crud-net
+    depends_on:
+      - inventory-db
+
+  inventory-db:
+    build:
+      context: ./inventory-app
+      dockerfile: Dockerfile.db.inventory
+    image: inventory-db
+    env_file: inventory-app/.env
+    restart: unless-stopped
+    networks:
+      - crud-net
+    volumes:
+      - inventory-database-volume:/var/lib/postgresql/data/18
+
+networks:
+  crud-net: {}
+
+volumes:
+  api-gateway-volume:
+  billing-database-volume:
+  inventory-database-volume:
