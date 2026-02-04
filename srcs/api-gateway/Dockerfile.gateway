@@ -22,5 +22,5 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY --chown=python:python . .
 
 USER 1000
-EXPOSE 8081
+EXPOSE 8080
 CMD ["python3", "server.py"]

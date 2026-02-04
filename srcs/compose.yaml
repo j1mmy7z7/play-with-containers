@@ -10,7 +10,7 @@ services:
     networks:
       - crud-net
     ports:
-      - 3000:8081
+      - 3000:8080
     volumes:
       - api-gateway-volume:/var/logs/api-gateway
 
