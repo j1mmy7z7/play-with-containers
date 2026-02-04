@@ -18,6 +18,14 @@ Vagrant.configure("2") do |config|
   # install docker 
   config.vm.provision "shell", name: "install-docker", path: "install-docker.sh"
   config.vm.synced_folder "./srcs", "/home/vagrant/srcs"
+  config.vm.provision "shell", run: "never",  name: "start", inline: <<-SHELL
+     srcs/docker compose up
+
+  SHELL
+  config.vm.provision "shell" , run: "never", name: "stop", inline: <<-SHELL
+    srcs/docker compose down
+  SHELL
+
   # Disable automatic box update checking. If you disable this, then
   # boxes will only be checked for updates when the user runs
   # `vagrant box outdated`. This is not recommended.
