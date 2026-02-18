@@ -2,6 +2,7 @@ import os
 
 from dotenv import load_dotenv
 from flask import Flask
+from sqlalchemy.engine import URL
 
 from .database import db
 
@@ -12,10 +13,25 @@ def create_app(test_config=None):
     # create and configure the app
     app = Flask(__name__, instance_relative_config=False)
 
-    db_key = os.getenv("INVENTORY_DATABASE_URL")
+    # db_key = os.getenv("INVENTORY_DATABASE_URL")
+    db_user = os.getenv("INVENTORY_DATABASE_USER")
+    db_name = os.getenv("INVENTORY_DATABASE")
+    db_pass = os.getenv("INVENTORY_DATABASE_PASS")
+    db_host = os.getenv("INVENTORY_DATABASE_HOST")
+    # db_port = os.getenv("DATABASE_PORT")
+
+    url = URL.create(
+        drivername="postgresql",
+        username=db_user,
+        host=db_host,
+        database=db_name,
+        password=db_pass,
+        port=5432,
+    )
+
     app.config.from_mapping(
         SECRET_KEY="dev",
-        SQLALCHEMY_DATABASE_URI=db_key,
+        SQLALCHEMY_DATABASE_URI=url,
         SQLALCHEMY_TRACK_MODIFICATIONS=False,
     )
 
