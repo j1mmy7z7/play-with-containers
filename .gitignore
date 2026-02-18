@@ -2,3 +2,5 @@
 **/.env
 billing
 instance
+myvenv
+**/__pycache__
