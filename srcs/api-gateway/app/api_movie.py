@@ -12,7 +12,13 @@ from flask.json import jsonify
 # current_dir = Path(__file__).resolve().parent
 # env_path = current_dir / "./.env"
 
-inventory_url = os.getenv("MOVIE_API")
+hostname = os.getenv("MOVIE_API_HOST")
+port = os.getenv("MOVIE_API_PORT")
+path = os.getenv("MOVIE_API_PATH")
+
+
+inventory_url = f"http://{hostname}:{port}{path}"
+# inventory_url = os.getenv("MOVIE_API")
 
 
 Movies = APIBlueprint("Movie", __name__, url_prefix="/api/movies")
